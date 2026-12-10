@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101411">
+    <meta name="description" content="Reagan's football match analysis, reasoning, and responsible betting notes.">
+    <title>Reagan — Football Analysis</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101411;
+        --surface: #181e19;
+        --surface-2: #202821;
+        --line: #303a31;
+        --text: #f0f3ed;
+        --muted: #a3afa3;
+        --green: #b7f36b;
+        --green-dark: #22351c;
+        --amber: #f2c879;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 82% 4%, rgb(91 133 65 / 13%), transparent 32rem),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+      }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      .topbar {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgb(255 255 255 / 8%);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
+      .brand-mark {
+        width: 34px; height: 34px; display: grid; place-items: center;
+        border-radius: 11px; background: var(--green); color: #172012;
+      }
+      .brand-mark svg { width: 20px; height: 20px; }
+      nav { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+      nav a:hover, nav a:focus-visible { color: var(--text); }
+      .nav-pill { padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+      .hero {
+        min-height: 470px;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        gap: 60px;
+        padding: 70px 0 64px;
+      }
+      .eyebrow {
+        display: flex; align-items: center; gap: 9px;
+        color: var(--green); font-size: 11px; font-weight: 750;
+        letter-spacing: .14em; text-transform: uppercase;
+      }
+      .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+      h1 { max-width: 650px; margin: 18px 0; font-size: clamp(42px, 6vw, 72px); letter-spacing: -.065em; line-height: 1.02; }
+      h1 span { color: var(--green); }
+      .hero-copy { max-width: 550px; margin: 0; color: var(--muted); font-size: 16px; }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
+      .button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 46px; padding: 0 17px; border-radius: 10px;
+        background: var(--green); color: #172012; font-size: 13px; font-weight: 800;
+        transition: transform .18s ease, background .18s ease;
+      }
+      .button:hover { transform: translateY(-2px); background: #c8ff85; }
+      .text-link { color: var(--muted); font-size: 13px; }
+      .text-link:hover { color: var(--text); }
+      .hero-visual {
+        position: relative; overflow: hidden; min-height: 310px;
+        display: flex; align-items: center; justify-content: center;
+        border: 1px solid #354135; border-radius: 22px;
+        background: linear-gradient(145deg, #1d281d, #131a15 65%);
+      }
+      .hero-visual::before, .hero-visual::after {
+        content: ""; position: absolute; border: 1px solid rgb(183 243 107 / 18%); border-radius: 50%;
+      }
+      .hero-visual::before { width: 260px; height: 260px; }
+      .hero-visual::after { width: 174px; height: 174px; }
+      .pitch-lines { position: absolute; width: 90%; height: 76%; border: 1px solid rgb(183 243 107 / 20%); border-radius: 6px; }
+      .pitch-lines::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid rgb(183 243 107 / 20%); }
+      .pitch-lines::after { content: ""; position: absolute; width: 70px; height: 70px; left: calc(50% - 35px); top: calc(50% - 35px); border: 1px solid rgb(183 243 107 / 20%); border-radius: 50%; }
+      .ball {
+        position: relative; z-index: 1; width: 74px; height: 74px; display: grid; place-items: center;
+        border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff, #bbc4b9 70%);
+        color: #1d271d; box-shadow: 0 12px 45px rgb(0 0 0 / 38%);
+      }
+      .ball svg { width: 42px; height: 42px; }
+      .visual-tag {
+        position: absolute; z-index: 2; right: 18px; bottom: 18px;
+        padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px;
+        background: rgb(16 20 17 / 82%); color: var(--muted); font-size: 10px;
+        letter-spacing: .08em; text-transform: uppercase;
+      }
+      .section { padding: 34px 0 82px; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+      .section-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.045em; }
+      .section-heading p { max-width: 410px; margin: 0; color: var(--muted); font-size: 13px; }
+      .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+      .card { min-height: 212px; padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+      .card-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 11px; background: var(--green-dark); color: var(--green); }
+      .card-icon svg { width: 19px; height: 19px; }
+      .tag { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 10px; }
+      .card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -.02em; }
+      .card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .method {
+        display: grid; grid-template-columns: .8fr 1.2fr; gap: 46px; align-items: start;
+        padding: 30px; border: 1px solid var(--line); border-radius: 18px;
+        background: linear-gradient(120deg, var(--surface), #151b16);
+      }
+      .method h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: -.045em; }
+      .method-intro { margin: 0; color: var(--muted); font-size: 13px; }
+      .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 23px 20px; }
+      .step { display: flex; gap: 12px; }
+      .step-number { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--green-dark); color: var(--green); font-size: 11px; font-weight: 800; }
+      .step h3 { margin: 0 0 3px; font-size: 12px; }
+      .step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+      .notice {
+        display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding: 15px 17px;
+        border: 1px solid rgb(242 200 121 / 24%); border-radius: 12px; background: rgb(242 200 121 / 5%);
+        color: #d3c5a5; font-size: 11px; line-height: 1.65;
+      }
+      .notice strong { color: var(--amber); }
+      footer { border-top: 1px solid rgb(255 255 255 / 8%); color: var(--muted); font-size: 11px; }
+      .footer-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .footer-inner span:last-child { text-align: right; }
+      @media (max-width: 760px) {
+        .shell { width: min(100% - 36px, 560px); }
+        .topbar { height: 68px; }
+        nav { gap: 16px; font-size: 12px; }
+        nav a:first-child { display: none; }
+        .hero { grid-template-columns: 1fr; gap: 34px; padding: 60px 0 46px; }
+        .hero-visual { min-height: 260px; }
+        .cards { grid-template-columns: 1fr; }
+        .card { min-height: auto; }
+        .card-top { margin-bottom: 20px; }
+        .section { padding-bottom: 58px; }
+        .section-heading { display: block; }
+        .section-heading p { margin-top: 8px; }
+        .method { grid-template-columns: 1fr; gap: 27px; padding: 23px; }
+      }
+      @media (max-width: 430px) {
+        .steps { grid-template-columns: 1fr; }
+        .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 17px 0; }
+        .footer-inner span:last-child { text-align: left; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Reagan home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z" stroke="currentColor" stroke-width="1.6"/><path d="m12 8.2 2.4 1.7-.9 2.8h-3l-.9-2.8L12 8.2Zm0 4.5-2.6 2 .8 2.8m1.8-4.8 2.6 2-.8 2.8M4.4 7.3l4.3 2.1m6.6 0 4.3-2.1m-15 9.2 4.8-1.8m6.6 0 4.8 1.8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <span>REAGAN <span style="color: var(--muted); font-weight: 500;">/ FOOTBALL NOTES</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#approach">My approach</a>
+        <a class="nav-pill" href="#analysis">Analysis framework <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Independent match analysis</div>
+          <h1 id="hero-title">Read the game.<br><span>Not the hype.</span></h1>
+          <p class="hero-copy">A personal space for football match research, considered opinions, and the details behind every prediction. No guarantees. Just the reasoning.</p>
+          <div class="hero-actions">
+            <a class="button" href="#analysis">Explore my approach <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#approach">What I look at ↓</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a football pitch">
+          <div class="pitch-lines" aria-hidden="true"></div>
+          <div class="ball" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="m24 13 7 5-2.7 8h-8.6L17 18l7-5Z" fill="#263126"/><path d="m24 13 2.7-8m4.3 13 8 1m-10.7 7 3.2 8m-11.8-8-3.2 8M17 18l-8 1m11.7 7L14 31m14-5 6 5M17 18l3.3 8" stroke="#263126" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="visual-tag">The details matter</span>
+        </div>
+      </section>
+
+      <section class="shell section" id="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 8px;">The analysis</div>
+            <h2 id="analysis-title">A prediction is more than a hunch.</h2>
+          </div>
+          <p>Every match has a story in the numbers and the context. Here's what I weigh up before forming an opinion.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="tag">01 / FORM</span>
+            </div>
+            <h3>Recent performance</h3>
+            <p>Look beyond the result: chance quality, consistency, and how a team has performed against comparable opponents.</p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <span class="tag">02 / MATCHUP</span>
+            </div>
+            <h3>Tactics &amp; matchups</h3>
+            <p>Consider playing styles, likely lineups, home advantage, and where each side may find space or pressure.</p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9 12l3.5 3.5L20 7m-5 0h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag">03 / VALUE</span>
+            </div>
+            <h3>Price &amp; probability</h3>
+            <p>Compare a reasoned estimate with the market price, while being honest about uncertainty and what could go wrong.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="approach" aria-labelledby="approach-title">
+        <div class="method">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 8px;">My process</div>
+            <h2 id="approach-title">Slow down.<br>Think it through.</h2>
+            <p class="method-intro">The goal isn't to have an opinion on every game. It's to make the reasoning clear and stay disciplined.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="step-number">01</span><div><h3>Gather context</h3><p>Check team news, schedule, form, and relevant stats.</p></div></div>
+            <div class="step"><span class="step-number">02</span><div><h3>Build a view</h3><p>Estimate likely outcomes before looking for a price.</p></div></div>
+            <div class="step"><span class="step-number">03</span><div><h3>Check the risk</h3><p>Note uncertainty, alternatives, and reasons to pass.</p></div></div>
+            <div class="step"><span class="step-number">04</span><div><h3>Review honestly</h3><p>Track decisions and learn from results, not just wins.</p></div></div>
+          </div>
+        </div>
+        <aside class="notice">
+          <span aria-hidden="true">!</span>
+          <span><strong>Responsible betting:</strong> This site is for personal analysis and entertainment, not financial advice or a guarantee of results. Betting involves risk; never stake money you cannot afford to lose. Follow local laws and age restrictions. If gambling stops being fun, seek support in your area.</span>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span>© <span id="year"></span> Reagan Football Notes</span>
+        <span>Independent opinions. Always do your own research.</span>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
